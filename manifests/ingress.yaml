@@ -1,0 +1,17 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: host-stats-webapp
+  namespace: host-stats
+spec:
+  rules:
+  - host: host-stats.local
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: host-stats-webapp
+            port:
+              number: 80
